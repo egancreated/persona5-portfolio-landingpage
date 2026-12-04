@@ -1,0 +1,13 @@
+{
+  "name": "landing-persona5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page portofolio bertema Persona 5 Royal (Tailwind CSS + JS)",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.css --minify",
+    "dev": "tailwindcss -c tailwind.config.js -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

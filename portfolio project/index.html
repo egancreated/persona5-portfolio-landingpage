@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E60012">
+  <title>Portofolio · Take Your Heart</title>
+  <meta name="description" content="Portofolio bertema Persona 5 Royal: web fullstack, Python, dan robotika.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- 1) Tailwind (hasil build, lihat README.md)
+       Tidak punya Node.js? Hapus baris tailwind.css lalu aktifkan dua
+       <script> CDN di bawahnya (butuh internet).                      -->
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <!-- <script src="tailwind.config.js"></script> -->
+
+  <!-- 2) Gaya khusus Persona 5 (bingkai, huruf ransom, latar) -->
+  <link rel="stylesheet" href="assets/css/p5.css">
+  <!-- sembunyikan elemen yang akan dianimasikan JS, supaya tidak berkedip -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="overflow-x-hidden bg-p5-black font-body text-p5-white antialiased">
+  <a href="#main" class="skip-link">Lompat ke konten</a>
+
+  <!-- ============ TRANSISI (sapuan merah-hitam-putih) ============ -->
+  <div id="wipe" aria-hidden="true">
+    <div class="pane pane-w"></div><div class="pane pane-k"></div><div class="pane pane-r"></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header id="nav" class="nav fixed inset-x-0 top-0 z-50 flex h-[76px] items-center justify-between gap-4 px-5 md:px-10">
+    <a href="#top" class="brand flex items-center gap-2 no-underline" aria-label="Kembali ke atas">
+      <span class="cal-date" id="cal-date">12/3</span>
+      <span class="flex flex-col items-start gap-1"><span class="cal-day" id="cal-day">KAM</span><b class="cal-code js-codename">PHANTOM</b></span>
+    </a>
+    <button class="menu-btn md:hidden" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links" aria-label="Navigasi utama">
+      <a href="#skill">Skill</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#profil">Profil</a>
+      <a href="#kontak" class="nav-cta">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-[100px]" aria-labelledby="hero-name">
+      <div class="bg-layer" aria-hidden="true">
+        <div class="rays" style="--cx:28%;--cy:58%"></div>
+        <div class="slab slab-w"></div>
+        <div class="slab slab-k"></div>
+        <svg class="star" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,94 50,72 21,94 32,57 2,35 39,35"/></svg>
+        <div class="halftone"></div>
+      </div>
+
+      <div class="relative z-[2] mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8">
+        <div>
+          <p class="kicker mb-4" data-reveal>Portofolio</p>
+          <h1 id="hero-name" class="hero-name mb-5" data-reveal="letters"><span class="ransom" data-ransom="NAMA KAMU"></span></h1>
+          <p class="role-slab mb-5 ml-3" data-reveal><span id="hero-role">Fullstack Web Developer</span></p>
+          <p id="hero-tagline" class="hero-tagline max-w-[44ch]" data-reveal></p>
+          <div class="mt-9 flex flex-wrap gap-x-6 gap-y-5" data-reveal>
+            <a href="#kontak" class="btn btn-main">Kirim calling card</a>
+            <a href="#skill" class="btn btn-alt">Lihat skill</a>
+          </div>
+        </div>
+
+        <div class="duo flex items-end justify-center py-6" data-reveal="pop">
+          <figure class="p5-frame">
+            <div class="frame-w"><div class="frame-k">
+              <img class="js-photo" src="assets/img/me/foto-saya.jpg" width="800" height="1000" alt="Foto profil">
+            </div></div>
+            <figcaption class="frame-tag"><span>Codename</span> <b class="js-codename">PHANTOM</b></figcaption>
+          </figure>
+          <div class="joker-panel" aria-hidden="true">
+            <div class="joker-clip"><img src="assets/img/joker/joker-hero.jpg" width="720" height="1080" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILL ============ -->
+    <section id="skill" class="sec cut relative overflow-hidden bg-p5-ink py-[72px] md:py-24" aria-labelledby="h-skill">
+      <div class="bg-layer" aria-hidden="true"><div class="city"></div><div class="halftone halftone-full"></div></div>
+      <div class="relative z-[2] mx-auto max-w-[1280px] px-5 md:px-10">
+        <header class="mb-12 flex flex-wrap items-end gap-x-6 gap-y-3">
+          <h2 id="h-skill" class="sec-title" data-reveal="letters"><span class="ransom" data-ransom="SKILL"></span></h2>
+          <p class="sec-sub mb-2" data-reveal>Social stats versi aku, dinilai sendiri</p>
+        </header>
+
+        <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <!-- bingkai foto kamu + Joker di sampingnya -->
+          <div class="duo duo-sm flex items-end justify-center py-6" data-reveal="pop">
+            <figure class="p5-frame">
+              <div class="frame-w"><div class="frame-k">
+                <img class="js-photo" src="assets/img/me/foto-saya.jpg" width="800" height="1000" alt="Foto profil" loading="lazy">
+              </div></div>
+              <figcaption class="frame-tag"><span>codename</span> <b class="js-codename">PHANTOM</b></figcaption>
+            </figure>
+            <div class="joker-panel" aria-hidden="true">
+              <div class="joker-clip"><img src="assets/img/joker/joker-skill.jpg" width="736" height="936" alt="" loading="lazy"></div>
+            </div>
+          </div>
+
+          <div id="skill-list" class="flex flex-col gap-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERI ============ -->
+    <section id="galeri" class="sec relative overflow-hidden py-[72px] md:py-24" aria-labelledby="h-galeri">
+      <div class="bg-layer" aria-hidden="true"><div class="rays" style="--cx:85%;--cy:15%"></div><div class="halftone"></div></div>
+      <div class="relative z-[2] mx-auto max-w-[1280px] px-5 md:px-10">
+        <header class="mb-12 flex flex-wrap items-end gap-x-6 gap-y-3">
+          <h2 id="h-galeri" class="sec-title" data-reveal="letters"><span class="ransom" data-ransom="GALERI"></span></h2>
+          <p class="sec-sub mb-2" data-reveal>Foto dari dunia nyata</p>
+        </header>
+        <ul id="galeri-list" class="mb-20 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"></ul>
+
+        <div class="dialog-box ml-auto max-w-[860px]" data-reveal>
+          <span class="dialog-name" id="quote-by">Joker</span>
+          <div class="dialog-inner">
+            <blockquote>
+              <p class="sr-only" id="quote-live" aria-live="polite"></p>
+              <p class="dialog-text" id="quote-text" aria-hidden="true">It's Showtime!</p>
+              <p class="dialog-sub" id="quote-arti" aria-hidden="true">Saatnya pertunjukan dimulai.</p>
+            </blockquote>
+            <button type="button" class="dialog-next" id="quote-next">Kutipan lain <span aria-hidden="true">▼</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section id="profil" class="sec cut relative overflow-hidden bg-p5-ink py-[72px] md:py-24" aria-labelledby="h-profil">
+      <div class="relative z-[2] mx-auto max-w-[1280px] px-5 md:px-10">
+        <header class="mb-12 flex flex-wrap items-end gap-x-6 gap-y-3">
+          <h2 id="h-profil" class="sec-title" data-reveal="letters"><span class="ransom" data-ransom="PROFIL"></span></h2>
+          <p class="sec-sub mb-2" data-reveal>Kartu identitas dan confidant</p>
+        </header>
+        <!-- layar lebar (>=1280px): hobi di samping; lebih kecil: hobi di bawah dengan jarak rapat -->
+        <div class="grid items-center gap-10 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] xl:gap-12">
+          <!-- kartu pengenal (foto kamu) + Makoto & Joker di sampingnya, tidak saling menutupi -->
+          <div class="trio flex flex-col items-center gap-14 sm:flex-row sm:items-center sm:gap-12">
+          <article class="id-card w-full" data-reveal="pop" aria-label="Kartu identitas">
+            <div class="id-inner grid grid-cols-1 min-[480px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <img class="id-art js-photo h-full w-full object-cover" src="assets/img/me/foto-saya.jpg" width="800" height="1000" alt="Foto profil" loading="lazy">
+              <div class="px-6 pb-[72px] pt-7">
+                <p class="id-label">Kartu identitas</p>
+                <p id="id-name" class="id-name">NAMA KAMU</p>
+                <dl class="id-rows grid gap-2.5">
+                  <div><dt>Status</dt><dd id="id-status">Pelajar</dd></div>
+                  <div id="row-kelas"><dt>Kelas</dt><dd id="id-kelas">X RPL</dd></div>
+                  <div id="row-sekolah"><dt>Sekolah</dt><dd id="id-sekolah"></dd></div>
+                  <div><dt>Bidang</dt><dd id="id-role">Fullstack Web Developer</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="stamp" id="stamp" data-reveal="stamp" aria-hidden="true">PELAJAR</div>
+          </article>
+
+          <div class="cast flex shrink-0 flex-row gap-4 sm:flex-col sm:gap-0" aria-hidden="true">
+            <figure class="cast-card cast-makoto" data-reveal="pop">
+              <div class="cast-clip"><img src="assets/img/makoto/makoto.jpg" width="729" height="729" alt="" loading="lazy"></div>
+              <figcaption class="cast-tag">Makoto</figcaption>
+            </figure>
+            <figure class="cast-card cast-joker" data-reveal="pop">
+              <div class="cast-clip"><img src="assets/img/joker/joker-siluet.jpg" width="736" height="736" alt="" loading="lazy"></div>
+              <figcaption class="cast-tag">Joker</figcaption>
+            </figure>
+          </div>
+          </div>
+
+          <div>
+            <h3 class="hobi-title mb-6" data-reveal>Hobi</h3>
+            <ul id="hobi-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-1"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section id="kontak" class="sec relative overflow-hidden py-[72px] md:py-24" aria-labelledby="h-kontak">
+      <div class="bg-layer" aria-hidden="true"><div class="rays rays-dark" style="--cx:30%;--cy:50%"></div></div>
+      <div class="relative z-[2] mx-auto grid max-w-[1280px] items-center gap-14 px-5 md:px-10 lg:grid-cols-2 lg:gap-[72px]">
+        <div class="calling-card max-w-[560px]" data-reveal="pop">
+          <img src="assets/img/joker/calling-card.jpg" width="736" height="541" alt="Calling card Phantom Thieves bertuliskan Take Your Heart" loading="lazy">
+        </div>
+        <div class="flex flex-col items-start gap-6">
+          <h2 id="h-kontak" class="sec-title" data-reveal="letters"><span class="ransom" data-ransom="KIRIM PESAN"></span></h2>
+          <p class="kontak-lead max-w-[40ch]" data-reveal>Find me?, wanna see the magic of mine? please come in</p>
+          <ul id="kontak-links" class="flex w-full max-w-[520px] flex-col gap-4"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-p5-black px-5 py-6 text-center text-base text-[#bdbdbd]">
+    <p>Fan-made. Persona 5 Royal &copy; ATLUS / SEGA. Ilustrasi karakter milik ATLUS dan artisnya masing-masing.</p>
+  </footer>
+
+  <!-- ============ PEMUTAR MUSIK (daftar lagu diisi dari data.js bagian musik) ============ -->
+  <aside id="bgm" class="bgm" aria-label="Pemutar musik">
+    <div class="bgm-panel" id="bgm-panel">
+      <div class="bgm-head">
+        <span class="bgm-tag">Now playing</span>
+        <button type="button" class="bgm-icon bgm-min" aria-label="Kecilkan pemutar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <p class="bgm-title">-</p>
+      <p class="bgm-artist"></p>
+      <div class="bgm-seekrow">
+        <input type="range" class="bgm-range bgm-seek" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu">
+        <span class="bgm-time">0:00 / 0:00</span>
+      </div>
+      <div class="bgm-ctrl">
+        <button type="button" class="bgm-icon bgm-prev" aria-label="Lagu sebelumnya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M18 5v14L8 12z"/><path d="M6 5v14"/></svg>
+        </button>
+        <button type="button" class="bgm-play" aria-label="Putar">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 4v16l13-8z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button type="button" class="bgm-icon bgm-next" aria-label="Lagu berikutnya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6 5v14l10-7z"/><path d="M18 5v14"/></svg>
+        </button>
+        <div class="bgm-vol">
+          <button type="button" class="bgm-icon bgm-mute" aria-label="Bisukan" aria-pressed="false">
+            <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+          </button>
+          <input type="range" class="bgm-range bgm-volume" min="0" max="100" value="50" step="1" aria-label="Volume">
+        </div>
+      </div>
+      <ol class="bgm-list" aria-label="Daftar lagu"></ol>
+    </div>
+    <button type="button" class="bgm-toggle" aria-expanded="false" aria-controls="bgm-panel" aria-label="Buka pemutar musik">
+      <span class="bgm-disc" aria-hidden="true"></span><span class="bgm-label" aria-hidden="true">BGM</span>
+    </button>
+  </aside>
+
+  <!-- Urutan penting: data dulu, lalu efek huruf, lalu isi halaman, lalu animasi, lalu musik -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ransom.js"></script>
+  <script src="assets/js/landing.js"></script>
+  <script src="assets/js/anim.js"></script>
+  <script src="assets/js/musik.js"></script>
+</body>
+</html>

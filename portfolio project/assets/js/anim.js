@@ -41,26 +41,13 @@ window.Anim = (function () {
       ], o);
     }
 
-    // papan skill melesat bergantian kiri/kanan, lalu bar terisi + angka menghitung naik
-    el.querySelectorAll(".skill-row").forEach(function (row, i) {
-      var d = delay + 250 + i * 110;
-      row.animate([
-        { opacity: 0, translate: (i % 2 ? "160px" : "-160px") + " 0", scale: 1.15 },
-        { opacity: 1, translate: "0 0", scale: 1 }
-      ], { duration: 480, delay: d - 150, easing: SLAM, fill: "backwards" });
-      row.querySelector(".skill-fill").animate([{ scale: "0 1" }, { scale: "1 1" }], { duration: 950, delay: d, easing: CUT, fill: "backwards" });
-      countUp(row.querySelector("[data-count]"), d);
+    // kartu logo skill dibanting masuk satu per satu, bergantian kiri/kanan
+    el.querySelectorAll(".skill-card").forEach(function (card, i) {
+      card.animate([
+        { opacity: 0, translate: (i % 2 ? "60px" : "-60px") + " 0", scale: 1.3, rotate: (i % 2 ? "14deg" : "-14deg") },
+        { opacity: 1, translate: "0 0", scale: 1, rotate: "0deg" }
+      ], { duration: 460, delay: delay + 200 + i * 90, easing: SLAM, fill: "backwards" });
     });
-  }
-
-  function countUp(el, delay) {
-    var target = +el.dataset.count, t0 = performance.now() + delay;
-    el.textContent = "0";
-    (function step(now) {
-      var p = Math.min(Math.max((now - t0) / 900, 0), 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0 - delay);
   }
 
   /* ---------- sapuan merah-hitam-putih, mid() dipanggil saat layar tertutup ---------- */

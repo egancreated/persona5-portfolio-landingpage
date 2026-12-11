@@ -298,52 +298,27 @@ section:focus { outline: none; box-shadow: none; }
   transform: rotate(-3deg); clip-path: polygon(0 4%, 88% 0, 100% 50%, 88% 100%, 2% 94%);
 }
 
-/* papan panah: hitam, garis putih, bayangan merah */
-.skill-row {
-  position: relative; z-index: 1; margin: 0 0 14px; rotate: var(--tilt);
-  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 8px 0 var(--red));
+/* kartu logo: papan hitam bergerigi, garis putih, bayangan merah (ala kartu menu P5) */
+.skill-cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.skill-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 12px 16px;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 6px 0 var(--red));
 }
-.skill-row:nth-child(odd) { margin-left: 18px; }
-.skill-slab {
-  position: relative; display: grid; align-items: center; gap: 8px 14px;
-  grid-template-columns: auto 1fr auto; grid-template-areas: "name rank num" "track track num";
-  padding: 14px 56px 16px 20px; background: var(--black);
-  clip-path: polygon(0 6%, 93% 0, 100% 50%, 93% 100%, 1% 94%);
+.skill-card::before { /* papan di pseudo-elemen: clip-path di elemen yang sama akan ikut memotong drop-shadow */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--black); clip-path: polygon(4% 0, 100% 3%, 96% 100%, 0 96%);
 }
-.skill-slab::after { /* titik halftone di ujung panah, seperti rambut ikon Joker */
-  content: ""; position: absolute; inset: 0 0 0 55%; pointer-events: none;
-  background-image: radial-gradient(#fff 1.6px, transparent 2.2px); background-size: 10px 10px; opacity: .22;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000);
+/* logo di dalam pecahan putih yang miring; hover = pecahan jadi merah */
+.skill-logo {
+  display: grid; place-items: center; width: 84px; height: 84px; rotate: var(--tilt);
+  background: var(--white); color: var(--black);
+  clip-path: polygon(50% 0, 64% 18%, 92% 8%, 84% 36%, 100% 52%, 82% 66%, 90% 94%, 62% 84%, 46% 100%, 34% 80%, 6% 90%, 16% 62%, 0 44%, 18% 32%, 10% 6%, 36% 16%);
+  transition: rotate .2s var(--ease-slam), background-color .15s, color .15s;
 }
-@media (max-width: 479px) {
-  .skill-row:nth-child(odd) { margin-left: 0; }
-  .skill-slab { grid-template-columns: 1fr auto; grid-template-areas: "name num" "rank num" "track track"; padding-right: 40px; }
-}
-.skill-name { grid-area: name; font-size: clamp(24px, 2.6vw, 34px); }
-.skill-track { grid-area: track; position: relative; z-index: 1; display: block; height: 22px; background: var(--white); padding: 3px; clip-path: polygon(0 18%, 100% 0, 99% 100%, 1% 88%); }
-.skill-bed { display: block; position: relative; height: 100%; background: #222; overflow: hidden; }
-.skill-fill {
-  position: absolute; inset: 0 auto 0 0; width: var(--v); transform-origin: left center;
-  background: repeating-linear-gradient(-55deg, var(--red) 0 10px, #FF2438 10px 14px);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-}
-.skill-num {
-  grid-area: num; position: relative; z-index: 1; justify-self: end; color: var(--white);
-  font: 400 clamp(40px, 4vw, 56px)/1 "Anton"; font-variant-numeric: tabular-nums; rotate: -6deg;
-  text-shadow: var(--stroke), 5px 5px 0 var(--red);
-}
-.skill-num b { font-weight: 400; }
-.skill-num small { font-size: .5em; }
-.skill-rank {
-  grid-area: rank; justify-self: start; white-space: nowrap; transform: skewX(-12deg) rotate(-2deg);
-  font: italic 900 13px/1 "Jost", sans-serif; text-transform: uppercase; letter-spacing: .02em;
-  background: var(--white); color: var(--black); padding: 5px 10px;
-}
-.skill-rank i { font-style: normal; color: var(--red); }
-.is-max .skill-rank { background: var(--red); color: var(--white); box-shadow: 3px 3px 0 var(--white); }
-.is-max .skill-rank i { color: var(--black); }
-.skill-row:hover { rotate: 0deg; }
-.skill-row { transition: rotate .2s var(--ease-slam); }
+.skill-logo svg { width: 44px; height: 44px; fill: currentColor; }
+.skill-initial { font: 400 32px/1 "Anton", Impact, sans-serif; }
+.skill-name { font-size: clamp(16px, 1.6vw, 20px); text-align: center; }
+.skill-card:hover .skill-logo { rotate: 0deg; background: var(--red); color: var(--white); }
 
 /* ---------- GALERI ---------- */
 .shot figure { position: relative; margin: 0; transform: rotate(var(--tilt)); transition: transform .2s var(--ease-slam); }

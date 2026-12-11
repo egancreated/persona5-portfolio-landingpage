@@ -21,8 +21,9 @@ landing-p5/
     ├── js/
     │   ├── data.js        ISI WEBSITE: nama, skill, foto, hobi, kontak, musik  <- edit di sini
     │   ├── ransom.js      efek huruf "surat kaleng"
+    │   ├── skill.js       kartu logo skill (daftar logo ada di sini)
     │   ├── landing.js     mengisi halaman dari data.js
-    │   ├── anim.js        animasi: sapuan layar, huruf jatuh, bar skill, kotak dialog
+    │   ├── anim.js        animasi: sapuan layar, huruf jatuh, kartu skill, kotak dialog
     │   └── musik.js       pemutar musik (BGM) di pojok kiri bawah
     ├── audio/             lagu .mp3 untuk pemutar musik
     ├── fonts/             Jost, Anton, Archivo Black, Abril Fatface, Bebas Neue, Oswald, Barlow Condensed

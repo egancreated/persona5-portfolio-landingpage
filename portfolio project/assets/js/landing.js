@@ -28,28 +28,7 @@
   });
   document.title = D.nama + " · Portofolio";
 
-  /* ---------- Skill (rank ala Social Stats) ---------- */
-  function rankOf(n) {
-    if (n >= 90) return ["MAX", "Legendaris"];
-    if (n >= 70) return ["4", "Mahir"];
-    if (n >= 50) return ["3", "Terlatih"];
-    if (n >= 30) return ["2", "Berkembang"];
-    return ["1", "Pemula"];
-  }
-  // tiap skill = papan panah ala stiker "You'll never see it coming"
-  $("skill-list").innerHTML = D.skill.map(function (g) {
-    return '<div class="skill-group" data-reveal><h3 class="skill-group-title">' + esc(g.grup) + "</h3>" +
-      g.item.map(function (s) {
-        var r = rankOf(s.nilai);
-        return '<div class="skill-row' + (r[0] === "MAX" ? " is-max" : "") + '" style="--v:' + s.nilai + "%;--tilt:" + ((Ransom.hash(s.nama) % 5) - 2) * 0.7 + 'deg"><div class="skill-slab">' +
-          '<span class="skill-name"><span class="ransom" data-ransom="' + esc(s.nama.toUpperCase()) + '"></span></span>' +
-          '<span class="skill-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.nilai + '" aria-label="' + esc(s.nama) + '">' +
-            '<span class="skill-bed"><span class="skill-fill"></span></span></span>' +
-          '<span class="skill-num"><b data-count="' + s.nilai + '">' + s.nilai + "</b><small>%</small></span>" +
-          '<span class="skill-rank">Rank ' + r[0] + " <i>" + r[1] + "</i></span>" +
-        "</div></div>";
-      }).join("") + "</div>";
-  }).join("");
+  /* Skill: dirender oleh skill.js */
 
   /* ---------- Galeri ---------- */
   $("galeri-list").innerHTML = D.galeri.map(function (g) {

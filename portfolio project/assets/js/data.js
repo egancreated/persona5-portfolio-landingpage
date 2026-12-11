@@ -20,26 +20,26 @@ window.PORTO = {
   fotoPosisi: "45% 30%",
 
   /* ---------- HALAMAN SKILL ----------
-     nilai = persentase 0-100. Tambah skill baru tinggal copy satu baris
-     { nama: "...", nilai: .. } ke grup yang sesuai.                      */
+     Tiap skill tampil sebagai kartu logo (digambar oleh skill.js).
+     logo = salah satu: "html", "css", "js", "tailwind", "python", "robot".
+     Logo lain belum ada? Isi bebas, kartu akan menampilkan inisial namanya.  */
   skill: [
     {
       grup: "Website Fullstack",
       item: [
-        { nama: "HTML",       nilai: 95 },
-        { nama: "CSS",        nilai: 95 },
-        { nama: "JavaScript", nilai: 65 },
-        { nama: "Tailwind CSS", nilai: 84 }
-        // contoh tambahan: { nama: "Tailwind CSS", nilai: 95 },
+        { nama: "HTML",         logo: "html" },
+        { nama: "CSS",          logo: "css" },
+        { nama: "JavaScript",   logo: "js" },
+        { nama: "Tailwind CSS", logo: "tailwind" }
       ]
     },
     {
       grup: "Python",
-      item: [ { nama: "Python", nilai: 75 } ]
+      item: [ { nama: "Python", logo: "python" } ]
     },
     {
       grup: "Robotik",
-      item: [ { nama: "Robotik", nilai: 15 } ]
+      item: [ { nama: "Robotik", logo: "robot" } ]
     }
   ],
 
